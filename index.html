@@ -1,0 +1,1417 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Midnight Incident: 5-Minute Narrative Mafia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #0f172a;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.25), 0 4px 12px -2px rgba(15, 23, 42, 0.12);
+    }
+    .chip-btn:active {
+      transform: scale(0.97);
+    }
+    /* Custom scrollbar for rubric list */
+    .rubric-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .rubric-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .rubric-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-slate-900">
+  <div id="app" class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- Top Header & Controls -->
+    <header class="glass-card rounded-2xl p-4 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 text-xs font-bold uppercase tracking-wider rounded-full bg-indigo-100 text-indigo-800">
+              Grade 10 • Narrative Text • Past Tense
+            </span>
+            <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-900">
+              5-Minute Speed Round
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-600 text-white shadow">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+              </svg>
+            </span>
+            <span>Midnight Incident: 5-Minute Narrative Mafia</span>
+          </h1>
+          <p id="subtitle-text" class="text-sm sm:text-base text-slate-600 max-w-3xl"></p>
+        </div>
+
+        <!-- Sound & Bilingual Switch -->
+        <div class="flex flex-wrap items-center gap-2.5 self-start lg:self-center">
+          <button
+            id="btn-sound"
+            type="button"
+            onclick="toggleSound()"
+            class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold flex items-center gap-2 transition cursor-pointer"
+          >
+            <span id="sound-icon">🔔</span>
+            <span id="sound-label"></span>
+          </button>
+
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Language switch">
+            <button
+              id="lang-id"
+              type="button"
+              onclick="setLanguage('id')"
+              class="px-3.5 py-1.5 rounded-lg text-sm font-bold transition cursor-pointer"
+            >
+              ID
+            </button>
+            <button
+              id="lang-en"
+              type="button"
+              onclick="setLanguage('en')"
+              class="px-3.5 py-1.5 rounded-lg text-sm font-bold transition cursor-pointer"
+            >
+              EN
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Setup Row: Scenario + Player Count -->
+      <div class="mt-5 pt-5 border-t border-slate-200 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Scenarios A, B, C -->
+        <div class="lg:col-span-7 space-y-2">
+          <label id="label-scenario" class="block text-xs font-bold uppercase tracking-wider text-slate-500"></label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button
+              type="button"
+              id="scen-A"
+              onclick="selectScenario('A')"
+              class="text-left p-3 rounded-xl border transition cursor-pointer"
+            >
+              <div class="text-xs font-bold text-indigo-700">SCENARIO A</div>
+              <div class="text-sm font-bold text-slate-900 mt-0.5">The Missing Trophy</div>
+              <div id="scen-A-sub" class="text-xs text-slate-600 mt-1"></div>
+            </button>
+            <button
+              type="button"
+              id="scen-B"
+              onclick="selectScenario('B')"
+              class="text-left p-3 rounded-xl border transition cursor-pointer"
+            >
+              <div class="text-xs font-bold text-slate-500">SCENARIO B</div>
+              <div class="text-sm font-bold text-slate-900 mt-0.5">Rearranged Paintings</div>
+              <div id="scen-B-sub" class="text-xs text-slate-600 mt-1"></div>
+            </button>
+            <button
+              type="button"
+              id="scen-C"
+              onclick="selectScenario('C')"
+              class="text-left p-3 rounded-xl border transition cursor-pointer"
+            >
+              <div class="text-xs font-bold text-slate-500">SCENARIO C</div>
+              <div class="text-sm font-bold text-slate-900 mt-0.5">The Library Alarm</div>
+              <div id="scen-C-sub" class="text-xs text-slate-600 mt-1"></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Player Count (4-8, default 6) & Deal Roles -->
+        <div class="lg:col-span-5 space-y-2">
+          <label id="label-players" class="block text-xs font-bold uppercase tracking-wider text-slate-500"></label>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+              <button type="button" onclick="setPlayerCount(4)" data-pcount="4" class="pcount-btn px-3 py-1.5 rounded-lg text-sm font-bold cursor-pointer">4</button>
+              <button type="button" onclick="setPlayerCount(5)" data-pcount="5" class="pcount-btn px-3 py-1.5 rounded-lg text-sm font-bold cursor-pointer">5</button>
+              <button type="button" onclick="setPlayerCount(6)" data-pcount="6" class="pcount-btn px-3 py-1.5 rounded-lg text-sm font-bold cursor-pointer">6</button>
+              <button type="button" onclick="setPlayerCount(7)" data-pcount="7" class="pcount-btn px-3 py-1.5 rounded-lg text-sm font-bold cursor-pointer">7</button>
+              <button type="button" onclick="setPlayerCount(8)" data-pcount="8" class="pcount-btn px-3 py-1.5 rounded-lg text-sm font-bold cursor-pointer">8</button>
+            </div>
+            <button
+              id="btn-deal"
+              type="button"
+              onclick="dealRoles(true)"
+              class="flex-1 min-w-[150px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>🎲</span>
+              <span id="deal-label"></span>
+            </button>
+          </div>
+          <p id="role-dist-hint" class="text-xs text-slate-500"></p>
+        </div>
+      </div>
+
+      <!-- Active Incident Banner & Web Speech Read-Aloud -->
+      <div class="mt-4 rounded-xl bg-slate-900 text-white p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-400/20 text-amber-300">
+              INCIDENT BRIEFING
+            </span>
+            <span id="incident-title" class="font-bold text-base sm:text-lg text-amber-200"></span>
+          </div>
+          <p id="incident-main" class="text-sm text-slate-100"></p>
+          <p id="incident-clues" class="text-xs text-slate-300"></p>
+        </div>
+        <div class="shrink-0 flex items-center gap-2">
+          <button
+            type="button"
+            onclick="readIncidentAloud()"
+            id="btn-tts"
+            class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white transition cursor-pointer flex items-center gap-1.5 shadow"
+          >
+            <span>🔊</span>
+            <span id="tts-label"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- Left Column: Timer, Pass & Reveal Card, Anchor Board -->
+      <div class="lg:col-span-7 space-y-5">
+
+        <!-- 5-Minute 4-Phase Timer -->
+        <section class="glass-card rounded-2xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span id="sec-timer-kicker" class="text-xs font-bold uppercase tracking-wider text-indigo-600"></span>
+              <h2 id="sec-timer-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            </div>
+            <span id="current-phase-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800"></span>
+          </div>
+
+          <div class="rounded-2xl bg-slate-900 text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <div id="clock-sub" class="text-xs uppercase tracking-wider text-slate-400 font-semibold"></div>
+              <div class="flex items-baseline gap-3 mt-1">
+                <span id="timer-display" class="text-4xl sm:text-5xl font-extrabold tabular-nums tracking-tight text-emerald-400">00:00</span>
+                <span class="text-sm text-slate-400 font-semibold tabular-nums">/ 05:00</span>
+              </div>
+              <p id="phase-instruction" class="text-xs sm:text-sm text-slate-200 mt-2"></p>
+            </div>
+
+            <div class="flex flex-wrap sm:flex-col gap-2 shrink-0">
+              <button
+                id="btn-start-pause"
+                type="button"
+                onclick="toggleTimer()"
+                class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition cursor-pointer flex items-center justify-center gap-2 shadow"
+              >
+                <span id="start-pause-icon">▶</span>
+                <span id="start-pause-label"></span>
+              </button>
+              <div class="flex gap-2">
+                <button
+                  id="btn-next-phase"
+                  type="button"
+                  onclick="jumpToNextPhase()"
+                  class="flex-1 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition cursor-pointer"
+                ></button>
+                <button
+                  id="btn-reset-timer"
+                  type="button"
+                  onclick="resetTimer()"
+                  class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition cursor-pointer"
+                ></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="timer-progress" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <div id="phases-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </section>
+
+        <!-- Pass & Reveal Role Cards -->
+        <section class="glass-card rounded-2xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span id="sec-card-kicker" class="text-xs font-bold uppercase tracking-wider text-indigo-600"></span>
+              <h2 id="sec-card-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            </div>
+            <button
+              id="btn-hide-card"
+              type="button"
+              onclick="hideSecretCard()"
+              class="px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition cursor-pointer"
+            ></button>
+          </div>
+
+          <div id="player-tabs" class="flex flex-wrap gap-2"></div>
+
+          <div id="secret-card-container" class="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 sm:p-6"></div>
+        </section>
+
+        <!-- Anchor Board -->
+        <section class="glass-card rounded-2xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span id="sec-anchor-kicker" class="text-xs font-bold uppercase tracking-wider text-indigo-600"></span>
+              <h2 id="sec-anchor-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            </div>
+            <span id="anchor-tip-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800"></span>
+          </div>
+
+          <div class="space-y-1.5">
+            <div id="label-transitions" class="text-xs font-bold uppercase tracking-wider text-slate-500"></div>
+            <div id="transition-chips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div id="label-verbs" class="text-xs font-bold uppercase tracking-wider text-slate-500"></div>
+            <div id="verb-chips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-3.5 text-xs sm:text-sm text-indigo-950">
+            <span class="font-bold">💡 Example:</span> <span id="anchor-example-text"></span>
+          </div>
+
+          <div class="space-y-1.5">
+            <div id="label-interrogation" class="text-xs font-bold uppercase tracking-wider text-slate-500"></div>
+            <div id="interrogation-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm"></div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Column: Voting & Ghost Witness, Quick Rubric + Auto Feedback -->
+      <div class="lg:col-span-5 space-y-5">
+
+        <!-- Voting, Ghost Witness & Saboteur Reveal -->
+        <section class="glass-card rounded-2xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span id="sec-vote-kicker" class="text-xs font-bold uppercase tracking-wider text-rose-600"></span>
+              <h2 id="sec-vote-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            </div>
+            <button
+              id="btn-reveal-saboteur"
+              type="button"
+              onclick="toggleRevealSaboteur()"
+              class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
+            ></button>
+          </div>
+
+          <div id="ghost-rule-desc" class="text-xs sm:text-sm text-slate-700 bg-amber-50 border border-amber-200 rounded-xl p-3"></div>
+
+          <div id="voting-list" class="space-y-2"></div>
+
+          <div id="reveal-banner" class="hidden rounded-xl border-2 border-rose-500 bg-rose-50 p-4 text-rose-950 space-y-1"></div>
+        </section>
+
+        <!-- Quick Observation Rubric (1-3) & Auto Feedback -->
+        <section class="glass-card rounded-2xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span id="sec-rubric-kicker" class="text-xs font-bold uppercase tracking-wider text-emerald-700"></span>
+              <h2 id="sec-rubric-title" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
+            </div>
+            <button
+              id="btn-clear-rubric"
+              type="button"
+              onclick="clearRubric()"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-600 transition cursor-pointer"
+            ></button>
+          </div>
+
+          <div id="rubric-legend" class="grid grid-cols-2 gap-1.5 text-[11px] bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-slate-600"></div>
+
+          <div id="rubric-rows" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1 rubric-scroll"></div>
+
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span id="feedback-heading" class="text-xs font-bold uppercase tracking-wider text-emerald-900"></span>
+              <button
+                id="btn-copy-feedback"
+                type="button"
+                onclick="copyFeedback()"
+                class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition cursor-pointer"
+              ></button>
+            </div>
+            <p id="auto-feedback-text" class="text-xs sm:text-sm text-emerald-950 leading-relaxed"></p>
+            <div id="copy-toast" class="hidden text-xs font-bold text-emerald-700"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STATE & CONTENT DATA
+    // =========================================================================
+    const TOTAL_SECONDS = 300; // 5 minutes
+
+    const state = {
+      lang: 'id',
+      scenario: 'A',
+      playerCount: 6, // Default 5-6 players
+      players: [],
+      selectedPlayerId: 0,
+      cardRevealed: false,
+      saboteurRevealed: false,
+      timerSeconds: 0,
+      timerRunning: false,
+      timerInterval: null,
+      soundEnabled: true,
+      scores: {}
+    };
+
+    const PHASES = [
+      {
+        id: 1,
+        start: 0,
+        end: 45,
+        range: '0:00 – 0:45',
+        name: { id: 'Fase 1: Briefing & Peran', en: 'Phase 1: Briefing & Roles' },
+        desc: {
+          id: 'Narrator bacakan insiden; tiap pemain cek kartu rahasia secara tertutup.',
+          en: 'Narrator reads the incident; each player checks their secret card privately.'
+        }
+      },
+      {
+        id: 2,
+        start: 45,
+        end: 165,
+        range: '0:45 – 2:45',
+        name: { id: 'Fase 2: Alibi & Kesaksian Kilat', en: 'Phase 2: Flash Alibi & Stories' },
+        desc: {
+          id: 'Tiap pemain bicara ±20–25 detik memakai past tense & kata transisi (min. 2–3 urutan).',
+          en: 'Each player speaks ~20–25s in past tense with transition words (min. 2–3 events).'
+        }
+      },
+      {
+        id: 3,
+        start: 165,
+        end: 255,
+        range: '2:45 – 4:15',
+        name: { id: 'Fase 3: Interogasi & Pembelaan', en: 'Phase 3: Interrogation & Defense' },
+        desc: {
+          id: 'Detective & pemain lain tanya 1–2 hal spontan; tertuduh jawab langsung dalam past tense.',
+          en: 'Detective & players ask 1–2 spontaneous questions; accused answers in past tense.'
+        }
+      },
+      {
+        id: 4,
+        start: 255,
+        end: 300,
+        range: '4:15 – 5:00',
+        name: { id: 'Fase 4: Vote, Reveal & Feedback', en: 'Phase 4: Vote, Reveal & Feedback' },
+        desc: {
+          id: 'Voting 1 tersangka (jadi Ghost Witness), buka Saboteur, lalu beri feedback singkat.',
+          en: 'Vote 1 suspect (becomes Ghost Witness), reveal Saboteur, and give quick feedback.'
+        }
+      }
+    ];
+
+    const SCENARIOS = {
+      A: {
+        title: { id: 'Scenario A: The Missing Trophy', en: 'Scenario A: The Missing Trophy' },
+        sub: {
+          id: 'Piala perak hilang pukul 20.00 & jejak lumpur dekat lab IPA.',
+          en: 'Silver trophy vanished at 8:00 PM & muddy footprints near science lab.'
+        },
+        main: {
+          id: 'Kejadian Utama: Piala perak sekolah menghilang dari lemari kaca pukul 20.00 kemarin malam.',
+          en: 'Main Event: The silver school trophy vanished from the glass cabinet at 8:00 PM last night.'
+        },
+        clues: {
+          id: 'Jejak & Waktu: Jejak kaki berlumpur dekat lab IPA, bungkus roti di kursi, dan lampu aula berkedip 2x (19.45–20.30).',
+          en: 'Clues & Time: Muddy footprints near the science lab, bread wrapper on bench, hall lights flickered twice (7:45–8:30 PM).'
+        },
+        tts: 'Last night at 8:00 PM, the silver school trophy vanished from the glass cabinet. Investigators found muddy footprints near the science lab, a bread wrapper on the bench, and the hall lights flickered twice between 7:45 and 8:30 PM.'
+      },
+      B: {
+        title: { id: 'Scenario B: Rearranged Paintings', en: 'Scenario B: Rearranged Paintings' },
+        sub: {
+          id: 'Lukisan klub seni disusun melingkar & catatan "TOMORROW".',
+          en: 'Art club paintings moved into a circle & note reading "TOMORROW".'
+        },
+        main: {
+          id: 'Kejadian Utama: Seluruh lukisan klub seni dipindahkan menjadi formasi lingkaran pada malam hari.',
+          en: 'Main Event: All art club paintings were rearranged into a circle during the night.'
+        },
+        clues: {
+          id: 'Jejak & Waktu: Noda cat di gagang pintu, catatan terlipat bertuliskan "TOMORROW" di lantai, pintu ruang seni dibuka sekitar 20.15.',
+          en: 'Clues & Time: Paint smudges on the door handle, folded note saying "TOMORROW" on the floor, art room door opened around 8:15 PM.'
+        },
+        tts: 'Last night, all the art club paintings were rearranged into a circle. There were paint smudges on the door handle, a folded note with the word TOMORROW on the floor, and someone opened the art room door around 8:15 PM.'
+      },
+      C: {
+        title: { id: 'Scenario C: The Library Alarm', en: 'Scenario C: The Library Alarm' },
+        sub: {
+          id: 'Alarm perpustakaan berbunyi pukul 21.00 & senter di meja baca.',
+          en: 'Library alarm rang at 9:00 PM & flashlight on reading table.'
+        },
+        main: {
+          id: 'Kejadian Utama: Alarm perpustakaan sekolah berbunyi nyaring pukul 21.00 kemarin malam.',
+          en: 'Main Event: The school library alarm rang loudly at 9:00 PM last night.'
+        },
+        clues: {
+          id: 'Jejak & Waktu: Senter menyala di meja baca, pembatas buku robek dekat jendela, dan langkah kaki terdengar di tangga sekitar 20.50.',
+          en: 'Clues & Time: A lit flashlight on the reading table, torn bookmark near the window, and footsteps on the stairs around 8:50 PM.'
+        },
+        tts: 'Last night at 9:00 PM, the school library alarm rang. A bright flashlight was left on the reading table, a torn bookmark lay near the window, and footsteps echoed down the stairs around 8:50 PM.'
+      }
+    };
+
+    const SABOTEUR_ALIBIS = [
+      {
+        code: 'S-1',
+        alibi: {
+          id: 'Kamu mengaku di rumah mengerjakan PR sepanjang malam.',
+          en: 'You claimed you stayed home doing homework all night.'
+        },
+        secret: {
+          id: 'Fakta rahasia: Jam 19.50 kamu keluar beli camilan dan lewat dekat area kejadian.',
+          en: 'Secret detail: At 7:50 PM you actually went out for snacks and walked past the area.'
+        },
+        challenge: {
+          id: 'Susun kronologi past tense yang runtut & jawab pertanyaan mendadak dengan tenang.',
+          en: 'Build a coherent past-tense timeline and answer sudden questions calmly.'
+        }
+      },
+      {
+        code: 'S-2',
+        alibi: {
+          id: 'Kamu mengaku berada di halaman sekolah main HP sampai 20.40.',
+          en: 'You claimed you stayed in the school yard on your phone until 8:40 PM.'
+        },
+        secret: {
+          id: 'Fakta rahasia: Jam 20.05 kamu masuk mengambil buku dan mendengar suara aneh.',
+          en: 'Secret detail: At 8:05 PM you went inside to grab a notebook and heard a noise.'
+        },
+        challenge: {
+          id: 'Jaga konsistensi waktu saat ditanya siapa yang melihatmu.',
+          en: 'Keep your timeline consistent when asked who saw you.'
+        }
+      },
+      {
+        code: 'S-3',
+        alibi: {
+          id: 'Kamu mengaku langsung tidur pukul 19.30 karena kelelahan.',
+          en: 'You told everyone you went straight to sleep at 7:30 PM because you felt tired.'
+        },
+        secret: {
+          id: 'Fakta rahasia: Jam 20.20 kamu bangun, cek pesan, lalu melihat cahaya di dekat jendela.',
+          en: 'Secret detail: At 8:20 PM you woke up, checked messages, and saw a light near the window.'
+        },
+        challenge: {
+          id: 'Beri pembelaan spontan & ekspresif jika alibi tidurmu diragukan.',
+          en: 'Give a spontaneous, expressive defense if your sleep alibi is doubted.'
+        }
+      },
+      {
+        code: 'S-4',
+        alibi: {
+          id: 'Kamu mengaku membantu teman membawa buku sampai pukul 20.15.',
+          en: 'You said you helped a friend carry books until 8:15 PM.'
+        },
+        secret: {
+          id: 'Fakta rahasia: Temanmu sudah pulang jam 19.40, lalu kamu berjalan sendirian di lorong.',
+          en: 'Secret detail: Your friend went home at 7:40 PM, so you walked back alone.'
+        },
+        challenge: {
+          id: 'Jelaskan urutan langkahmu setelah temanmu pulang dengan meyakinkan.',
+          en: 'Explain what you did after your friend left clearly and convincingly.'
+        }
+      }
+    ];
+
+    const TOWN_WITNESSES = [
+      {
+        code: 'V-1',
+        story: {
+          id: 'Jam 19.55 kamu berjalan dekat lorong dan melihat seseorang menjatuhkan benda berkilau.',
+          en: 'At 7:55 PM you walked near the hallway and saw someone drop a shiny object.'
+        },
+        focus: {
+          id: 'Ceritakan apa yang kamu lihat, dengar, dan rasakan secara berurutan.',
+          en: 'Narrate what you saw, heard, and felt in chronological order.'
+        }
+      },
+      {
+        code: 'V-2',
+        story: {
+          id: 'Jam 20.10 kamu bersepeda melewati gerbang dan menyadari lampu berkedip hidup-mati.',
+          en: 'At 8:10 PM you rode your bicycle past the gate and noticed the lights flickered.'
+        },
+        focus: {
+          id: 'Jelaskan urutan perjalananmu dan reaksi spontanmu saat melihat lampu.',
+          en: 'Explain your trip sequence and spontaneous reaction when seeing the lights.'
+        }
+      },
+      {
+        code: 'V-3',
+        story: {
+          id: 'Sampai jam 20.25 kamu berada dekat kantin lalu mendengar langkah kaki terburu-buru.',
+          en: 'You stayed near the canteen until 8:25 PM and heard hurried footsteps.'
+        },
+        focus: {
+          id: 'Susun cerita mulai dari duduk di kantin hingga mendengar langkah kaki.',
+          en: 'Sequence your story from sitting by the canteen to hearing footsteps.'
+        }
+      },
+      {
+        code: 'V-4',
+        story: {
+          id: 'Jam 20.45 kamu melihat ke luar jendela dan melihat sorot lampu bergerak melintasi lantai.',
+          en: 'At 8:45 PM you looked out the window and saw a light beam moving across the floor.'
+        },
+        focus: {
+          id: 'Ceritakan detail kejadian dengan nada penuh perhatian atau penasaran.',
+          en: 'Share the details expressively with an attentive or curious tone.'
+        }
+      },
+      {
+        code: 'V-5',
+        story: {
+          id: 'Jam 19.40 kamu kembali ke sekolah karena lupa botol minum lalu menemukan kejanggalan.',
+          en: 'At 7:40 PM you rushed back for your water bottle and noticed something unusual.'
+        },
+        focus: {
+          id: 'Ceritakan alasanmu kembali, apa yang kamu temukan, dan langkahmu berikutnya.',
+          en: 'Tell why you went back, what you found, and what you did next.'
+        }
+      },
+      {
+        code: 'V-6',
+        story: {
+          id: 'Jam 20.00 kamu menelepon dekat taman dan menyadari pintu belakang sedikit terbuka.',
+          en: 'At 8:00 PM you talked on the phone near the garden and noticed a door slightly open.'
+        },
+        focus: {
+          id: 'Rangkai percakapan dan kejanggalan yang kamu sadari memakai past tense.',
+          en: 'Connect your call and what you noticed using clear past tense.'
+        }
+      }
+    ];
+
+    const TRANSITION_WORDS = [
+      { word: 'At first,', ex: { id: 'At first, I stayed in the yard.', en: 'At first, I stayed in the yard.' } },
+      { word: 'Then,', ex: { id: 'Then, I walked toward the hallway.', en: 'Then, I walked toward the hallway.' } },
+      { word: 'Suddenly,', ex: { id: 'Suddenly, the lights went off!', en: 'Suddenly, the lights went off!' } },
+      { word: 'After that,', ex: { id: 'After that, I heard hurried footsteps.', en: 'After that, I heard hurried footsteps.' } },
+      { word: 'Meanwhile,', ex: { id: 'Meanwhile, my friend went home early.', en: 'Meanwhile, my friend went home early.' } },
+      { word: 'As a result,', ex: { id: 'As a result, I ran back to check.', en: 'As a result, I ran back to check.' } },
+      { word: 'In the end,', ex: { id: 'In the end, I went straight home.', en: 'In the end, I went straight home.' } }
+    ];
+
+    const PAST_VERBS = [
+      { base: 'walk', past: 'walked', ex: 'I walked past the hallway at 7:55 PM.' },
+      { base: 'run', past: 'ran', ex: 'Someone ran toward the stairs.' },
+      { base: 'see', past: 'saw', ex: 'I saw a bright light near the window.' },
+      { base: 'hear', past: 'heard', ex: 'I heard footsteps around 8:25 PM.' },
+      { base: 'notice', past: 'noticed', ex: 'I noticed the door was slightly open.' },
+      { base: 'drop', past: 'dropped', ex: 'Someone dropped a shiny object.' },
+      { base: 'open', past: 'opened', ex: 'A door opened quietly at 8:15 PM.' },
+      { base: 'find', past: 'found', ex: 'We found muddy footprints near the lab.' },
+      { base: 'realize', past: 'realized', ex: 'I realized I forgot my notebook.' },
+      { base: 'decide', past: 'decided', ex: 'I decided to go home early.' },
+      { base: 'check', past: 'checked', ex: 'I checked my phone at 8:20 PM.' },
+      { base: 'run away', past: 'ran away', ex: 'The shadow ran away quickly.' }
+    ];
+
+    const INTERROGATION_PROMPTS = [
+      { en: '"What did you do right after that?"', id: '"Apa yang kamu lakukan tepat setelah itu?"' },
+      { en: '"Why did you go there at that time?"', id: '"Mengapa kamu pergi ke sana pada jam itu?"' },
+      { en: '"Who saw you there last night?"', id: '"Siapa yang melihatmu di sana tadi malam?"' },
+      { en: '"What happened when you heard the sound?"', id: '"Apa yang terjadi saat kamu mendengar suara itu?"' }
+    ];
+
+    const UI_TEXT = {
+      id: {
+        subtitle: 'Aktivitas speaking interaktif berbasis cerita lampau (past tense) yang runtut, spontan, dan ekspresif — siap dimainkan langsung di kelas atau pass-and-play.',
+        soundOn: 'Chime: ON',
+        soundOff: 'Chime: OFF',
+        labelScenario: '1. Pilih Skenario Insiden Kemarin Malam',
+        labelPlayers: '2. Jumlah Pemain (4–8) & Bagikan Kartu Rahasia',
+        dealLabel: 'Acak & Bagikan Peran',
+        roleHint: 'Ideal untuk 5-Minute Speed Round: 4–6 pemain (default 6). Klik "Acak & Bagikan Peran" untuk mengocok ulang.',
+        ttsLabel: 'Read Aloud (EN)',
+        secTimerKicker: '3. Timer 5-Minute Speed Round',
+        secTimerTitle: '4 Fase Berbicara Terstruktur (300 Detik)',
+        clockSub: 'Waktu Berjalan / Total 05:00',
+        startTimer: 'Mulai Timer',
+        pauseTimer: 'Jeda',
+        nextPhase: 'Fase Berikutnya ⏭',
+        resetTimer: 'Reset',
+        secCardKicker: '2. Pass & Reveal Role Card',
+        secCardTitle: 'Kartu Rahasia Pemain (Anti-Intip)',
+        hideCard: '🙈 Sembunyikan Kartu',
+        revealCard: '👁️ Buka Kartu Rahasia',
+        hiddenTitle: 'Kartu Tersembunyi — Berikan Perangkat ke Pemain Terpilih',
+        hiddenDesc: 'Tekan tombol di bawah untuk membuka peran, alibi/kesaksian lampau, dan tantangan speaking kamu.',
+        secAnchorKicker: '4. Anchor Board (Past Tense & Cohesive Flow)',
+        secAnchorTitle: 'Transition Words, Kata Kerja Lampau & Interogasi',
+        anchorTip: 'Klik item untuk contoh cepat',
+        labelTransitions: 'Transition Words (Keruntutan Alur)',
+        labelVerbs: 'Common Past Tense Verbs (Aksi & Reaksi Lampau)',
+        labelInterrogation: 'Pertanyaan Interogasi Cepat (Detective & Townspeople)',
+        secVoteKicker: '5. Panel Voting & Ghost Witness',
+        secVoteTitle: 'Tuduhan, Ghost Witness & Reveal',
+        revealSaboteur: '🕵️ Reveal Saboteur',
+        hideSaboteur: '🙈 Tutup Reveal',
+        ghostDesc: '<strong>Aturan Ghost Witness:</strong> Pemain yang di-vote tidak keluar—ia menjadi <em>Ghost Witness</em> dan tetap aktif memberi <strong>1 petunjuk peristiwa lampau</strong> atau <strong>1 pertanyaan tajam</strong>.',
+        secRubricKicker: '6. Rubrik Observasi Kilat (Skala 1–3)',
+        secRubricTitle: 'Penilaian Speaking & Feedback Otomatis',
+        clearRubric: 'Bersihkan Skor',
+        legend: [
+          '<strong>Runtut:</strong> Alur awal–tengah–akhir',
+          '<strong>Spontan:</strong> Respons cepat tanpa skrip',
+          '<strong>Ekspresi:</strong> Intonasi, mimik & jeda',
+          '<strong>Past Tense:</strong> Bentuk kata kerja lampau'
+        ],
+        feedbackHeading: '✨ Ringkasan Feedback Akhir Sesi',
+        copyBtn: '📋 Copy',
+        copiedToast: 'Ringkasan feedback berhasil disalin!'
+      },
+      en: {
+        subtitle: 'Interactive past-tense speaking activity for coherent, spontaneous, and expressive storytelling — ready for classroom screens or pass-and-play.',
+        soundOn: 'Chime: ON',
+        soundOff: 'Chime: OFF',
+        labelScenario: '1. Choose Last Night’s Incident Scenario',
+        labelPlayers: '2. Player Count (4–8) & Deal Secret Cards',
+        dealLabel: 'Shuffle & Deal Roles',
+        roleHint: 'Recommended for 5-Minute Speed Round: 4–6 players (default 6). Click "Shuffle & Deal Roles" to reshuffle.',
+        ttsLabel: 'Read Aloud (EN)',
+        secTimerKicker: '3. 5-Minute Speed Round Timer',
+        secTimerTitle: '4 Structured Speaking Phases (300 Seconds)',
+        clockSub: 'Elapsed Time / Total 05:00',
+        startTimer: 'Start Timer',
+        pauseTimer: 'Pause',
+        nextPhase: 'Next Phase ⏭',
+        resetTimer: 'Reset',
+        secCardKicker: '2. Pass & Reveal Role Card',
+        secCardTitle: 'Player Secret Card (Pass-and-Play Safe)',
+        hideCard: '🙈 Hide Card',
+        revealCard: '👁️ Reveal Secret Card',
+        hiddenTitle: 'Card Hidden — Pass Device to Selected Player',
+        hiddenDesc: 'Tap the button below to view your role, past-tense alibi/witness clue, and speaking challenge.',
+        secAnchorKicker: '4. Anchor Board (Past Tense & Cohesive Flow)',
+        secAnchorTitle: 'Transition Words, Past Verbs & Interrogation Prompts',
+        anchorTip: 'Click any chip for a quick example',
+        labelTransitions: 'Transition Words (Coherent Flow)',
+        labelVerbs: 'Common Past Tense Verbs (Past Actions & Reactions)',
+        labelInterrogation: 'Quick Interrogation Prompts (Detective & Townspeople)',
+        secVoteKicker: '5. Voting & Ghost Witness Panel',
+        secVoteTitle: 'Accusation, Ghost Witness & Reveal',
+        revealSaboteur: '🕵️ Reveal Saboteur',
+        hideSaboteur: '🙈 Hide Reveal',
+        ghostDesc: '<strong>Ghost Witness Rule:</strong> Voted-out players stay active—they become a <em>Ghost Witness</em> who can share <strong>1 past-event clue</strong> or ask <strong>1 sharp question</strong>.',
+        secRubricKicker: '6. Quick Observation Rubric (1–3 Scale)',
+        secRubricTitle: 'Speaking Assessment & Auto Feedback',
+        clearRubric: 'Clear Scores',
+        legend: [
+          '<strong>Flow:</strong> Beginning–middle–ending order',
+          '<strong>Spontaneity:</strong> Quick reply without script',
+          '<strong>Expressiveness:</strong> Tone, face & pauses',
+          '<strong>Past Tense:</strong> Past-tense verb forms'
+        ],
+        feedbackHeading: '✨ End-of-Session Feedback Summary',
+        copyBtn: '📋 Copy',
+        copiedToast: 'Feedback summary copied!'
+      }
+    };
+
+    // =========================================================================
+    // AUDIO CHIME (WEB AUDIO API) & WEB SPEECH READ-ALOUD
+    // =========================================================================
+    function playPhaseChime() {
+      if (!state.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const freqs = [523.25, 659.25, 783.99];
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, ctx.currentTime + idx * 0.12);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + idx * 0.12 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.12 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.12);
+          osc.stop(ctx.currentTime + idx * 0.12 + 0.48);
+        });
+      } catch (err) {
+        // Ignore audio context restrictions
+      }
+    }
+
+    function readIncidentAloud() {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(SCENARIOS[state.scenario].tts);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.95;
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        // Ignore TTS restrictions
+      }
+    }
+
+    // =========================================================================
+    // ROLE & CLUE DEALING
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function dealRoles(hideAfterDeal = true) {
+      const count = state.playerCount;
+      const saboteurCount = count >= 7 ? 2 : 1;
+      const detectiveCount = 1;
+      const townCount = Math.max(1, count - saboteurCount - detectiveCount);
+
+      const roles = [
+        ...Array(saboteurCount).fill('saboteur'),
+        ...Array(detectiveCount).fill('detective'),
+        ...Array(townCount).fill('townsperson')
+      ];
+      const shuffledRoles = shuffleArray(roles);
+      const shuffledAlibis = shuffleArray(SABOTEUR_ALIBIS);
+      const shuffledWitnesses = shuffleArray(TOWN_WITNESSES);
+
+      let sabCursor = 0;
+      let townCursor = 0;
+
+      state.players = Array.from({ length: count }, (_, idx) => {
+        const role = shuffledRoles[idx];
+        let clue;
+        if (role === 'saboteur') {
+          clue = shuffledAlibis[sabCursor % shuffledAlibis.length];
+          sabCursor++;
+        } else {
+          clue = shuffledWitnesses[townCursor % shuffledWitnesses.length];
+          townCursor++;
+        }
+
+        if (!state.scores[idx]) {
+          state.scores[idx] = { flow: 0, spont: 0, expr: 0, tense: 0 };
+        }
+
+        return {
+          id: idx,
+          name: `Player ${idx + 1}`,
+          role,
+          isGhost: false,
+          votes: 0,
+          clue
+        };
+      });
+
+      if (state.selectedPlayerId >= count) {
+        state.selectedPlayerId = 0;
+      }
+      if (hideAfterDeal) {
+        state.cardRevealed = false;
+      }
+      state.saboteurRevealed = false;
+      renderAll();
+    }
+
+    // =========================================================================
+    // TIMER CONTROLS
+    // =========================================================================
+    function getCurrentPhase() {
+      for (const p of PHASES) {
+        if (state.timerSeconds >= p.start && state.timerSeconds < p.end) {
+          return p;
+        }
+      }
+      return PHASES[PHASES.length - 1];
+    }
+
+    function formatClock(sec) {
+      const clamped = Math.min(TOTAL_SECONDS, Math.max(0, sec));
+      const mm = String(Math.floor(clamped / 60)).padStart(2, '0');
+      const ss = String(clamped % 60).padStart(2, '0');
+      return `${mm}:${ss}`;
+    }
+
+    function toggleTimer() {
+      if (state.timerRunning) {
+        clearInterval(state.timerInterval);
+        state.timerRunning = false;
+      } else {
+        if (state.timerSeconds >= TOTAL_SECONDS) {
+          state.timerSeconds = 0;
+        }
+        state.timerRunning = true;
+        state.timerInterval = setInterval(() => {
+          const prevPhaseId = getCurrentPhase().id;
+          state.timerSeconds++;
+          const nextPhaseId = getCurrentPhase().id;
+          if (nextPhaseId !== prevPhaseId) {
+            playPhaseChime();
+          }
+          if (state.timerSeconds >= TOTAL_SECONDS) {
+            state.timerSeconds = TOTAL_SECONDS;
+            clearInterval(state.timerInterval);
+            state.timerRunning = false;
+            playPhaseChime();
+          }
+          renderTimer();
+        }, 1000);
+      }
+      renderTimer();
+    }
+
+    function jumpToNextPhase() {
+      const current = getCurrentPhase();
+      const idx = PHASES.findIndex((p) => p.id === current.id);
+      if (idx < PHASES.length - 1) {
+        state.timerSeconds = PHASES[idx + 1].start;
+      } else {
+        state.timerSeconds = TOTAL_SECONDS;
+      }
+      playPhaseChime();
+      renderTimer();
+    }
+
+    function jumpToPhase(startSec) {
+      state.timerSeconds = startSec;
+      playPhaseChime();
+      renderTimer();
+    }
+
+    function resetTimer() {
+      clearInterval(state.timerInterval);
+      state.timerRunning = false;
+      state.timerSeconds = 0;
+      renderTimer();
+    }
+
+    // =========================================================================
+    // USER ACTIONS
+    // =========================================================================
+    function setLanguage(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      renderAll();
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      renderHeader();
+    }
+
+    function selectScenario(code) {
+      state.scenario = code;
+      renderScenario();
+    }
+
+    function setPlayerCount(count) {
+      state.playerCount = count;
+      dealRoles(true);
+    }
+
+    function selectPlayerTab(id) {
+      state.selectedPlayerId = id;
+      state.cardRevealed = false;
+      renderPlayerTabs();
+      renderSecretCard();
+    }
+
+    function revealSecretCard() {
+      state.cardRevealed = true;
+      renderSecretCard();
+    }
+
+    function hideSecretCard() {
+      state.cardRevealed = false;
+      renderSecretCard();
+    }
+
+    function castVote(id) {
+      const p = state.players.find((pl) => pl.id === id);
+      if (!p) return;
+      p.votes += 1;
+      renderVoting();
+    }
+
+    function toggleGhost(id) {
+      const p = state.players.find((pl) => pl.id === id);
+      if (!p) return;
+      p.isGhost = !p.isGhost;
+      renderPlayerTabs();
+      renderSecretCard();
+      renderVoting();
+    }
+
+    function toggleRevealSaboteur() {
+      state.saboteurRevealed = !state.saboteurRevealed;
+      renderVoting();
+    }
+
+    function setScore(playerId, criterion, val) {
+      if (!state.scores[playerId]) {
+        state.scores[playerId] = { flow: 0, spont: 0, expr: 0, tense: 0 };
+      }
+      state.scores[playerId][criterion] = state.scores[playerId][criterion] === val ? 0 : val;
+      renderRubric();
+    }
+
+    function clearRubric() {
+      state.scores = {};
+      state.players.forEach((p) => {
+        state.scores[p.id] = { flow: 0, spont: 0, expr: 0, tense: 0 };
+      });
+      renderRubric();
+    }
+
+    function buildAutoFeedback() {
+      const isID = state.lang === 'id';
+      const active = Object.values(state.scores).filter(
+        (s) => s && (s.flow || s.spont || s.expr || s.tense)
+      );
+
+      if (active.length === 0) {
+        return isID
+          ? 'Bagus! Kalian sudah berani bercerita secara spontan dalam past tense. Terus jaga urutan kejadian (At first, Then, Suddenly, In the end) dan perhatikan bentuk kata kerja lampau seperti go → went, see → saw, dan hear → heard.'
+          : 'Great job speaking spontaneously in the past tense! Keep sequencing events (At first, Then, Suddenly, In the end) and check past verbs like go → went, see → saw, and hear → heard.';
+      }
+
+      const avg = (key) =>
+        active.reduce((sum, item) => sum + (item[key] || 0), 0) / active.length;
+
+      const items = [
+        { key: 'flow', idLabel: 'keruntutan alur cerita', enLabel: 'coherent story flow', val: avg('flow') },
+        { key: 'spont', idLabel: 'spontanitas menjawab & bercerita', enLabel: 'spontaneous speaking', val: avg('spont') },
+        { key: 'expr', idLabel: 'ekspresi & intonasi peran', enLabel: 'expressive delivery', val: avg('expr') },
+        { key: 'tense', idLabel: 'penggunaan past tense', enLabel: 'past tense usage', val: avg('tense') }
+      ];
+
+      const sorted = [...items].sort((a, b) => b.val - a.val);
+      const best = sorted[0];
+      const nextFocus = sorted[sorted.length - 1];
+
+      if (isID) {
+        return `Kekuatan kelas tampak pada ${best.idLabel} (rata-rata ${best.val.toFixed(1)}/3). Pada putaran berikutnya, fokuskan peningkatan pada ${nextFocus.idLabel} (rata-rata ${nextFocus.val.toFixed(1)}/3) serta gunakan kata transisi (At first, Then, Suddenly, In the end) saat menceritakan insiden kemarin malam.`;
+      }
+      return `Class strength stands out in ${best.enLabel} (avg ${best.val.toFixed(1)}/3). Next round, focus on ${nextFocus.enLabel} (avg ${nextFocus.val.toFixed(1)}/3) and link events with At first, Then, Suddenly, and In the end.`;
+    }
+
+    function copyFeedback() {
+      const text = document.getElementById('auto-feedback-text').textContent;
+      const toast = document.getElementById('copy-toast');
+      let success = false;
+
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        success = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (err) {
+        success = false;
+      }
+
+      toast.textContent = success ? UI_TEXT[state.lang].copiedToast : text;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    // =========================================================================
+    // UI RENDERERS
+    // =========================================================================
+    function renderHeader() {
+      const t = UI_TEXT[state.lang];
+      document.getElementById('subtitle-text').textContent = t.subtitle;
+      document.getElementById('sound-label').textContent = state.soundEnabled ? t.soundOn : t.soundOff;
+      document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔔' : '🔕';
+
+      const idBtn = document.getElementById('lang-id');
+      const enBtn = document.getElementById('lang-en');
+      if (state.lang === 'id') {
+        idBtn.className = 'px-3.5 py-1.5 rounded-lg text-sm font-bold transition cursor-pointer bg-indigo-600 text-white shadow-sm';
+        enBtn.className = 'px-3.5 py-1.5 rounded-lg text-sm font-bold transition cursor-pointer text-slate-700 hover:bg-white/70';
+      } else {
+        enBtn.className = 'px-3.5 py-1.5 rounded-lg text-sm font-bold transition cursor-pointer bg-indigo-600 text-white shadow-sm';
+        idBtn.className = 'px-3.5 py-1.5 rounded-lg text-sm font-bold transition cursor-pointer text-slate-700 hover:bg-white/70';
+      }
+
+      document.getElementById('label-scenario').textContent = t.labelScenario;
+      document.getElementById('label-players').textContent = t.labelPlayers;
+      document.getElementById('deal-label').textContent = t.dealLabel;
+      document.getElementById('role-dist-hint').textContent = t.roleHint;
+      document.getElementById('tts-label').textContent = t.ttsLabel;
+
+      document.getElementById('scen-A-sub').textContent = SCENARIOS.A.sub[state.lang];
+      document.getElementById('scen-B-sub').textContent = SCENARIOS.B.sub[state.lang];
+      document.getElementById('scen-C-sub').textContent = SCENARIOS.C.sub[state.lang];
+
+      document.querySelectorAll('.pcount-btn').forEach((btn) => {
+        const val = Number(btn.getAttribute('data-pcount'));
+        if (val === state.playerCount) {
+          btn.className = 'pcount-btn px-3 py-1.5 rounded-lg text-sm font-bold bg-indigo-600 text-white shadow-sm cursor-pointer';
+        } else {
+          btn.className = 'pcount-btn px-3 py-1.5 rounded-lg text-sm font-bold text-slate-700 hover:bg-white cursor-pointer';
+        }
+      });
+    }
+
+    function renderScenario() {
+      ['A', 'B', 'C'].forEach((code) => {
+        const el = document.getElementById(`scen-${code}`);
+        if (state.scenario === code) {
+          el.className = 'text-left p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/80 transition cursor-pointer shadow-sm';
+        } else {
+          el.className = 'text-left p-3 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 transition cursor-pointer';
+        }
+      });
+
+      const scen = SCENARIOS[state.scenario];
+      document.getElementById('incident-title').textContent = scen.title[state.lang];
+      document.getElementById('incident-main').textContent = scen.main[state.lang];
+      document.getElementById('incident-clues').textContent = scen.clues[state.lang];
+    }
+
+    function renderTimer() {
+      const t = UI_TEXT[state.lang];
+      const phase = getCurrentPhase();
+
+      document.getElementById('sec-timer-kicker').textContent = t.secTimerKicker;
+      document.getElementById('sec-timer-title').textContent = t.secTimerTitle;
+      document.getElementById('clock-sub').textContent = t.clockSub;
+      document.getElementById('timer-display').textContent = formatClock(state.timerSeconds);
+      document.getElementById('current-phase-pill').textContent = `${phase.name[state.lang]} (${phase.range})`;
+      document.getElementById('phase-instruction').textContent = phase.desc[state.lang];
+
+      document.getElementById('start-pause-icon').textContent = state.timerRunning ? '⏸' : '▶';
+      document.getElementById('start-pause-label').textContent = state.timerRunning ? t.pauseTimer : t.startTimer;
+      document.getElementById('btn-next-phase').textContent = t.nextPhase;
+      document.getElementById('btn-reset-timer').textContent = t.resetTimer;
+
+      const pct = Math.min(100, (state.timerSeconds / TOTAL_SECONDS) * 100);
+      document.getElementById('timer-progress').style.width = `${pct}%`;
+
+      const grid = document.getElementById('phases-grid');
+      grid.innerHTML = '';
+      PHASES.forEach((p) => {
+        const isActive = p.id === phase.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => jumpToPhase(p.start);
+        btn.className = isActive
+          ? 'text-left p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/90 transition cursor-pointer'
+          : 'text-left p-3 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 transition cursor-pointer';
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold ${isActive ? 'text-indigo-700' : 'text-slate-800'}">${p.name[state.lang]}</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600 tabular-nums">${p.range}</span>
+          </div>
+          <p class="text-xs text-slate-600 mt-1">${p.desc[state.lang]}</p>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderPlayerTabs() {
+      const t = UI_TEXT[state.lang];
+      document.getElementById('sec-card-kicker').textContent = t.secCardKicker;
+      document.getElementById('sec-card-title').textContent = t.secCardTitle;
+      document.getElementById('btn-hide-card').textContent = t.hideCard;
+
+      const tabs = document.getElementById('player-tabs');
+      tabs.innerHTML = '';
+      state.players.forEach((p) => {
+        const selected = p.id === state.selectedPlayerId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectPlayerTab(p.id);
+        btn.className = selected
+          ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-900 text-white shadow cursor-pointer flex items-center gap-1.5'
+          : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer flex items-center gap-1.5';
+        btn.innerHTML = `
+          <span>${p.name}</span>
+          ${p.isGhost ? '<span class="text-[11px] px-1.5 py-0.5 rounded-full bg-purple-200 text-purple-950">👻</span>' : ''}
+        `;
+        tabs.appendChild(btn);
+      });
+    }
+
+    function renderSecretCard() {
+      const t = UI_TEXT[state.lang];
+      const player = state.players[state.selectedPlayerId] || state.players[0];
+      const container = document.getElementById('secret-card-container');
+      if (!player) return;
+
+      if (!state.cardRevealed) {
+        container.className = 'rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-6 text-center space-y-3';
+        container.innerHTML = `
+          <div class="text-3xl">🔒</div>
+          <div class="text-base font-extrabold text-slate-800">${player.name} — ${t.hiddenTitle}</div>
+          <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">${t.hiddenDesc}</p>
+          <button
+            type="button"
+            onclick="revealSecretCard()"
+            class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow transition cursor-pointer"
+          >
+            ${t.revealCard}
+          </button>
+        `;
+        return;
+      }
+
+      const roleStyle = {
+        saboteur: {
+          badge: 'bg-rose-100 text-rose-800 border-rose-300',
+          box: 'border-rose-300 bg-rose-50/50',
+          title: 'SABOTEUR (MAFIA)',
+          guide: state.lang === 'id'
+            ? 'Sembunyikan keterlibatanmu pada insiden kemarin malam dengan alibi lampau yang runtut & meyakinkan.'
+            : 'Hide your involvement in last night’s incident with a coherent, convincing past-tense alibi.'
+        },
+        detective: {
+          badge: 'bg-indigo-100 text-indigo-800 border-indigo-300',
+          box: 'border-indigo-300 bg-indigo-50/50',
+          title: 'DETECTIVE',
+          guide: state.lang === 'id'
+            ? 'Ajukan pertanyaan urutan waktu/tempat dan temukan kejanggalan cerita lampau.'
+            : 'Ask timeline/location questions and spot inconsistencies in past-tense stories.'
+        },
+        townsperson: {
+          badge: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+          box: 'border-emerald-300 bg-emerald-50/50',
+          title: 'TOWNSPERSON (VILLAGER)',
+          guide: state.lang === 'id'
+            ? 'Ceritakan kesaksian/aktivitasmu kemarin malam secara runtut dan tanggapi alibi secara spontan.'
+            : 'Narrate your witness clue/activity chronologically and react spontaneously to alibis.'
+        }
+      }[player.role];
+
+      const ghostNotice = player.isGhost
+        ? `<div class="rounded-xl bg-purple-100 border border-purple-300 text-purple-950 px-3.5 py-2 text-xs font-bold">
+            👻 ${state.lang === 'id'
+              ? 'GHOST WITNESS AKTIF — Beri 1 petunjuk peristiwa lampau atau 1 pertanyaan tajam!'
+              : 'GHOST WITNESS ACTIVE — Share 1 past-event clue or ask 1 sharp question!'}
+           </div>`
+        : '';
+
+      const clueBody = player.role === 'saboteur'
+        ? `<div class="space-y-2 text-sm text-slate-800">
+             <p><strong class="text-rose-900">${state.lang === 'id' ? 'Alibi Awal:' : 'Claimed Alibi:'}</strong> ${player.clue.alibi[state.lang]}</p>
+             <p><strong class="text-rose-900">${state.lang === 'id' ? 'Detail Rahasia:' : 'Secret Detail:'}</strong> ${player.clue.secret[state.lang]}</p>
+             <p class="text-xs bg-white/90 border border-rose-200 rounded-xl p-2.5 text-slate-700">
+               <strong>${state.lang === 'id' ? 'Tantangan Speaking:' : 'Speaking Challenge:'}</strong> ${player.clue.challenge[state.lang]}
+             </p>
+           </div>`
+        : `<div class="space-y-2 text-sm text-slate-800">
+             <p><strong class="text-slate-900">${state.lang === 'id' ? 'Kesaksian / Kejadianmu:' : 'Your Witness Clue:'}</strong> ${player.clue.story[state.lang]}</p>
+             <p class="text-xs bg-white/90 border border-slate-200 rounded-xl p-2.5 text-slate-700">
+               <strong>${state.lang === 'id' ? 'Fokus Cerita:' : 'Story Focus:'}</strong> ${player.clue.focus[state.lang]}
+             </p>
+           </div>`;
+
+      container.className = `rounded-2xl border-2 ${roleStyle.box} p-5 space-y-3.5`;
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-base font-extrabold text-slate-900">${player.name}</span>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold border ${roleStyle.badge}">${roleStyle.title}</span>
+          </div>
+          <span class="text-xs font-bold text-slate-500">Clue #${player.clue.code}</span>
+        </div>
+        ${ghostNotice}
+        <p class="text-xs sm:text-sm font-medium text-slate-700">${roleStyle.guide}</p>
+        <div class="pt-2 border-t border-slate-200/80">${clueBody}</div>
+        <div class="pt-2 flex justify-end">
+          <button
+            type="button"
+            onclick="hideSecretCard()"
+            class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer"
+          >
+            ${t.hideCard}
+          </button>
+        </div>
+      `;
+    }
+
+    function renderAnchorBoard() {
+      const t = UI_TEXT[state.lang];
+      document.getElementById('sec-anchor-kicker').textContent = t.secAnchorKicker;
+      document.getElementById('sec-anchor-title').textContent = t.secAnchorTitle;
+      document.getElementById('anchor-tip-badge').textContent = t.anchorTip;
+      document.getElementById('label-transitions').textContent = t.labelTransitions;
+      document.getElementById('label-verbs').textContent = t.labelVerbs;
+      document.getElementById('label-interrogation').textContent = t.labelInterrogation;
+
+      const exampleEl = document.getElementById('anchor-example-text');
+      if (!exampleEl.textContent) {
+        exampleEl.textContent = TRANSITION_WORDS[0].ex[state.lang];
+      }
+
+      const tChips = document.getElementById('transition-chips');
+      tChips.innerHTML = '';
+      TRANSITION_WORDS.forEach((item) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.onclick = () => {
+          exampleEl.textContent = item.ex[state.lang];
+        };
+        b.className = 'chip-btn px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 text-xs font-bold transition cursor-pointer';
+        b.textContent = item.word;
+        tChips.appendChild(b);
+      });
+
+      const vChips = document.getElementById('verb-chips');
+      vChips.innerHTML = '';
+      PAST_VERBS.forEach((v) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.onclick = () => {
+          exampleEl.textContent = `${v.base} → ${v.past}: "${v.ex}"`;
+        };
+        b.className = 'chip-btn px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-950 text-xs font-semibold transition cursor-pointer';
+        b.innerHTML = `<span class="text-slate-500">${v.base}</span> → <strong>${v.past}</strong>`;
+        vChips.appendChild(b);
+      });
+
+      const qList = document.getElementById('interrogation-list');
+      qList.innerHTML = '';
+      INTERROGATION_PROMPTS.forEach((q) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => {
+          exampleEl.textContent = `${q.en} — ${q.id}`;
+        };
+        btn.className = 'text-left p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition cursor-pointer';
+        btn.innerHTML = `
+          <div class="font-bold text-slate-900">${q.en}</div>
+          <div class="text-xs text-slate-600 mt-0.5">${q.id}</div>
+        `;
+        qList.appendChild(btn);
+      });
+    }
+
+    function renderVoting() {
+      const t = UI_TEXT[state.lang];
+      document.getElementById('sec-vote-kicker').textContent = t.secVoteKicker;
+      document.getElementById('sec-vote-title').textContent = t.secVoteTitle;
+      document.getElementById('btn-reveal-saboteur').textContent = state.saboteurRevealed ? t.hideSaboteur : t.revealSaboteur;
+      document.getElementById('ghost-rule-desc').innerHTML = t.ghostDesc;
+
+      const list = document.getElementById('voting-list');
+      list.innerHTML = '';
+
+      state.players.forEach((p) => {
+        const row = document.createElement('div');
+        row.className = p.isGhost
+          ? 'flex items-center justify-between gap-2 p-2.5 rounded-xl border border-purple-300 bg-purple-50/70'
+          : 'flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-white';
+
+        row.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-bold text-sm text-slate-900 truncate">${p.name}</span>
+            <span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-slate-100 text-slate-800 tabular-nums">
+              ${p.votes} ${state.lang === 'id' ? 'vote' : 'votes'}
+            </span>
+            ${p.isGhost
+              ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-purple-200 text-purple-950">👻 Ghost Witness</span>'
+              : ''}
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onclick="castVote(${p.id})"
+              class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-900 text-xs font-bold transition cursor-pointer"
+            >
+              +1 Vote
+            </button>
+            <button
+              type="button"
+              onclick="toggleGhost(${p.id})"
+              title="Toggle Ghost Witness"
+              class="px-2.5 py-1.5 rounded-lg ${p.isGhost ? 'bg-purple-600 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'} text-xs font-bold transition cursor-pointer"
+            >
+              👻
+            </button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+
+      const banner = document.getElementById('reveal-banner');
+      if (state.saboteurRevealed) {
+        const saboteurs = state.players.filter((p) => p.role === 'saboteur');
+        banner.classList.remove('hidden');
+        banner.innerHTML = `
+          <div class="text-xs font-extrabold uppercase tracking-wider text-rose-700">
+            ${state.lang === 'id' ? 'Identitas Saboteur Terungkap' : 'Saboteur Identity Revealed'}
+          </div>
+          <div class="text-base font-extrabold text-rose-950">
+            ${saboteurs.map((s) => `${s.name} (${s.clue.code})`).join(', ')}
+          </div>
+          <p class="text-xs text-rose-900">
+            ${saboteurs.map((s) => `${s.name}: ${s.clue.secret[state.lang]}`).join(' • ')}
+          </p>
+        `;
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function renderRubric() {
+      const t = UI_TEXT[state.lang];
+      document.getElementById('sec-rubric-kicker').textContent = t.secRubricKicker;
+      document.getElementById('sec-rubric-title').textContent = t.secRubricTitle;
+      document.getElementById('btn-clear-rubric').textContent = t.clearRubric;
+      document.getElementById('rubric-legend').innerHTML = t.legend.map((x) => `<div>${x}</div>`).join('');
+      document.getElementById('feedback-heading').textContent = t.feedbackHeading;
+      document.getElementById('btn-copy-feedback').textContent = t.copyBtn;
+
+      const criteria = [
+        { key: 'flow', label: state.lang === 'id' ? 'Runtut' : 'Flow' },
+        { key: 'spont', label: state.lang === 'id' ? 'Spontan' : 'Spont.' },
+        { key: 'expr', label: state.lang === 'id' ? 'Ekspresi' : 'Expr.' },
+        { key: 'tense', label: 'Tense' }
+      ];
+
+      const rows = document.getElementById('rubric-rows');
+      rows.innerHTML = '';
+
+      state.players.forEach((p) => {
+        const sc = state.sco
